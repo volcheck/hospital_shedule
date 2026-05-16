@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>График дежурств врачей</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 График дежурств врачей</h1>
+        
+        <div class="controls">
+            <select id="monthSelect"></select>
+            <select id="yearSelect"></select>
+            <button id="refreshBtn">📅 Загрузить</button>
+            <button id="clearMonthBtn" class="danger">🗑 Очистить месяц</button>
+            <button id="copyTableBtn">📋 Копировать таблицу</button>
+            <button id="exportWordBtn">📄 Сохранить в Word</button>
+            <button id="exportPdfBtn">📑 Сохранить в PDF</button>
+            <button id="addDoctorBtn" class="primary">➕ Добавить врача</button>
+        </div>
+
+        <div class="main-layout">
+            <!-- Список врачей -->
+            <div class="doctors-panel">
+                <h3>👨‍⚕️ Список врачей</h3>
+                <div id="doctorsList" class="doctors-list"></div>
+                <p class="hint">💡 Перетащите врача в ячейку графика<br>📌 20 врачей без прокрутки</p>
+            </div>
+
+            <!-- Таблица графика с прокруткой -->
+            <div class="schedule-panel">
+                <div class="schedule-table-wrapper">
+                    <table id="scheduleTable">
+                        <thead id="tableHeader"></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <p class="hint">📌 Двойной клик по плашке — удалить | Перетаскивание — менять местами</p>
+            </div>
+        </div>
+
+        <!-- Таблица нагрузки -->
+        <div class="workload-panel">
+            <h3>⚖ Нагрузка (часы)</h3>
+            <div id="workloadTable"></div>
+            <p class="hint">⏱ Дневная смена: 8ч | Ночная смена: 16ч</p>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления врача -->
+    <div id="doctorModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>➕ Добавить врача</h2>
+            <form id="doctorForm">
+                <input type="text" id="lastName" placeholder="Фамилия" required>
+                <input type="text" id="firstName" placeholder="Имя" required>
+                <input type="text" id="patronymic" placeholder="Отчество">
+                <input type="text" id="role" placeholder="Должность (например: хирург)">
+                <label>Цвет врача:</label>
+                <input type="color" id="color" value="#3b82f6">
+                <button type="submit">💾 Добавить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
